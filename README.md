@@ -5,7 +5,7 @@ Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/meeko-feedstock
 
 Home: https://github.com/ccsb-scripps/meeko
 
-Package license: LGPL-2.1-only
+Package license: LGPL-2.1-only AND MIT
 
 Summary: Python package for preparing small molecule for docking
 
@@ -188,5 +188,6 @@ Feedstock Maintainers
 =====================
 
 * [@diogomart](https://github.com/diogomart/)
+* [@joanimato](https://github.com/joanimato/)
 * [@nbruciaferri](https://github.com/nbruciaferri/)
 
