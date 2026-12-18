@@ -16,19 +16,21 @@ build:
 
 requirements:
   host:
-    - python >=3.9,<3.14
+    - python {{ python_min }}
     - pip
     - setuptools
     - wheel
   run:
-    - python >=3.9,<3.14
+    - python >={{ python_min }},<3.14
     - numpy
     - scipy
-    - rdkit
+    - rdkit >=2023.9.6
     - gemmi
-    - prody
+    - onnxruntime
 
 test:
+  requires:
+    - python {{ python_min }}
   imports:
     - meeko
   commands:
@@ -39,10 +41,13 @@ test:
 about:
   home: https://github.com/ccsb-scripps/meeko
   summary: Python package for preparing small molecule for docking
-  license: LGPL-2.1-only
-  license_file: LICENSE
+  license: LGPL-2.1-only AND MIT
+  license_file:
+    - LICENSE
+    - meeko/_prody/LICENSE
 
 extra:
   recipe-maintainers:
     - nbruciaferri
     - diogomart
+    - joanimato
