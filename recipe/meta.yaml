@@ -1,5 +1,5 @@
 {% set name = "meeko" %}
-{% set version = "0.8.0" %}
+{% set version = "0.9.0" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/meeko-{{ version }}.tar.gz
-  sha256: 09a892bd796c1e1b72b73305f36b694cad99993d6f96acd85bb8d9341bc149d8
+  sha256: 90bc00467b3e892daf64781af1d302708c95a0aa236e508d189b3e50216e9810
 
 build:
   noarch: python
