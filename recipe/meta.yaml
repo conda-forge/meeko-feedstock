@@ -1,5 +1,5 @@
 {% set name = "meeko" %}
-{% set version = "0.8.0" %}
+{% set version = "0.9.0" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/meeko-{{ version }}.tar.gz
-  sha256: 09a892bd796c1e1b72b73305f36b694cad99993d6f96acd85bb8d9341bc149d8
+  sha256: 90bc00467b3e892daf64781af1d302708c95a0aa236e508d189b3e50216e9810
 
 build:
   noarch: python
@@ -16,19 +16,21 @@ build:
 
 requirements:
   host:
-    - python >=3.9,<3.14
+    - python {{ python_min }}
     - pip
     - setuptools
     - wheel
   run:
-    - python >=3.9,<3.14
+    - python >={{ python_min }},<3.14
     - numpy
     - scipy
-    - rdkit
+    - rdkit >=2023.9.6
     - gemmi
-    - prody
+    - onnxruntime
 
 test:
+  requires:
+    - python {{ python_min }}
   imports:
     - meeko
   commands:
@@ -39,10 +41,13 @@ test:
 about:
   home: https://github.com/ccsb-scripps/meeko
   summary: Python package for preparing small molecule for docking
-  license: LGPL-2.1-only
-  license_file: LICENSE
+  license: LGPL-2.1-only AND MIT
+  license_file:
+    - LICENSE
+    - meeko/_prody/LICENSE
 
 extra:
   recipe-maintainers:
     - nbruciaferri
     - diogomart
+    - joanimato
